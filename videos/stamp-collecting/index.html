@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><meta charset="utf-8"><title>集郵：新手 vs 達人</title>
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-tc/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-tc/900.css">
+<style>body{margin:0;background:#000}canvas{display:block;height:100vh;margin:auto}</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="src/script.js"></script><script src="src/rig.js"></script><script src="src/film.js"></script>
+<script>
+// 直接用瀏覽器開啟時循環預覽；算圖時加上 #render 停用
+if (location.hash !== "#render") ready.then(() => { const f = (ms) => { renderOut((ms / 1000) % DURATION); requestAnimationFrame(f); }; requestAnimationFrame(f); });
+</script></html>
