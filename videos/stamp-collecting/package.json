@@ -1,0 +1,13 @@
+{
+  "name": "stamp-collecting-short",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "stills": "node tools/render.js --stills",
+    "render": "node tools/audio.js && node tools/render.js"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-tc": "^6.0.0",
+    "playwright-core": "^1.66.1"
+  }
+}
