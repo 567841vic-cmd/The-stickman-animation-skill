@@ -1,4 +1,4 @@
-const { smooth, pose, placed, PERIOD, BOOK, PILE } = RIG, { CUES, lines } = SCRIPT;
+const { smooth, pose, placed, PERIOD, BOOK, PILE } = RIG, { CUES, lines, reveal: RV } = SCRIPT;
 const cv = document.getElementById("c"), g = cv.getContext("2d");
 const A = "#3EC6FF", B = "#FF8A3D", W = "#F4F4F0", BG = "#111317", FONT = '"Noto Sans TC"';
 const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -134,20 +134,20 @@ const scenes = {
     for (let i = 0; i < N; i++) { const on = i < n; dot(x0 + (i + 0.5) * step, y, 20, on ? B : "#1B1F26"); if (on) text(String(i + 1), x0 + (i + 0.5) * step, y + 52, 32, { c: B }); }
     line([[x0, 985], [x0 + w, 985]], 6, W); line([[x0, 962], [x0, 1008]], 6, W); line([[x0 + w, 962], [x0 + w, 1008]], 6, W);
     text("2 公分", 540, 1042, 48);
-    const done = s + 0.8 + 0.2 * N; text(`${n} 個孔`, 540, 1165, 84, { a: at(t, s + 0.6) });
+    const done = s + RV.count.result; text(`${n} 個孔`, 540, 1165, 84, { a: at(t, s + 0.6) });
     text("＝ 齒度 12 度", 540, 1300, 100, { c: B, a: at(t, done), s: 1 + 0.2 * (1 - at(t, done)) });
   },
   price(t, s) {
     panels(at(t, s)); text("1948 年德國 20 分尼常用郵票", 540, 480, 38, { w: 700, c: "#C9CDD3" });
-    for (const [x, n, c] of [[280, 11, A], [800, 14, B]]) { stamp(x, 800, 320, 390, { nx: n, art: 3 }); text(`齒度 ${n} 度`, x, 1070, 60, { c, a: at(t, s + 0.8) }); }
-    text("目錄價", 280, 1172, 42, { w: 700, a: at(t, s + 1.8) }); text("目錄價", 800, 1172, 42, { w: 700, a: at(t, s + 1.8) });
-    text("1 倍", 280, 1272, 90, { a: at(t, s + 1.8) }); text("6 倍", 800, 1272, 110, { c: B, a: at(t, s + 2.6), s: 1.4 - 0.4 * at(t, s + 2.6) });
-    text("數量較少", 800, 1362, 36, { w: 700, c: "#C9CDD3", a: at(t, s + 2.6) });
+    for (const [x, n, c] of [[280, 11, A], [800, 14, B]]) { stamp(x, 800, 320, 390, { nx: n, art: 3 }); text(`齒度 ${n} 度`, x, 1070, 60, { c, a: at(t, s + RV.price.perf) }); }
+    text("目錄價", 280, 1172, 42, { w: 700, a: at(t, s + RV.price.base) }); text("目錄價", 800, 1172, 42, { w: 700, a: at(t, s + RV.price.base) });
+    text("1 倍", 280, 1272, 90, { a: at(t, s + RV.price.base) }); text("6 倍", 800, 1272, 110, { c: B, a: at(t, s + RV.price.six), s: 1.4 - 0.4 * at(t, s + RV.price.six) });
+    text("數量較少", 800, 1362, 36, { w: 700, c: "#C9CDD3", a: at(t, s + RV.price.six) });
   },
   album(t, s) {
     panels(at(t, s));
     text("紙片式插票冊", 280, 578, 48, { c: A }); text("塑膠片式插票冊", 800, 578, 48, { c: B });
-    const pull = clamp((t - s - 2) / 1.4), stuck = t > s + 2 && t < s + 5 ? Math.sin((t - s) * 26) * 0.045 : 0, out = smooth(pull) * 95;
+    const R = RV.album, pull = clamp((t - s - R.pullB) / 1.1), stuck = t > s + R.pullA && t < s + R.pullA + 2 ? Math.sin((t - s) * 26) * 0.045 : 0, out = smooth(pull) * 95;
     for (const [x, wet] of [[280, 1], [800, 0]]) {
       box(x - 190, 690, 380, 470, 14, wet ? "#D9C9A3" : "#2B323C", wet ? "#B49F72" : "#7C8896", 4);
       for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) {
@@ -158,13 +158,13 @@ const scenes = {
         g.fillStyle = wet ? "rgba(120,100,60,.55)" : "rgba(190,215,240,.28)"; g.fillRect(x - 180, Y + 30, 360, 52);
       }
     }
-    text("黏住了！", 280, 1240, 68, { a: at(t, s + 3.2) }); text("輕鬆取出", 800, 1240, 68, { a: at(t, s + 3.2) });
-    text("紙頁受潮會沾黏", 280, 1320, 38, { w: 700, c: "#C9CDD3", a: at(t, s + 3.8) }); text("受潮也不易黏住", 800, 1320, 38, { w: 700, c: "#C9CDD3", a: at(t, s + 3.8) });
+    text("黏住了！", 280, 1240, 68, { a: at(t, s + R.stuck) }); text("輕鬆取出", 800, 1240, 68, { a: at(t, s + R.out) });
+    text("紙頁受潮會沾黏", 280, 1320, 38, { w: 700, c: "#C9CDD3", a: at(t, s + R.stuck + 0.4) }); text("受潮也不易黏住", 800, 1320, 38, { w: 700, c: "#C9CDD3", a: at(t, s + R.out + 0.4) });
   },
   verdict(t, s) {
     g.globalAlpha = at(t, s); box(60, 420, 960, 1010, 40, "#1B1F26", B, 6); text("達人的 4 個習慣", 540, 520, 84, { c: B });
     SCRIPT.verdict.forEach(([k, v], i) => {
-      const y = 690 + i * 190, a = at(t, s + 0.5 + i * 0.7); g.save(); g.globalAlpha *= a; g.translate((1 - a) * 60, 0);
+      const y = 690 + i * 190, a = at(t, s + RV.verdict[i]); g.save(); g.globalAlpha *= a; g.translate((1 - a) * 60, 0);
       box(110, y - 74, 860, 148, 24, "#262C35"); dot(190, y, 42, B); text(String(i + 1), 190, y - 2, 54, { c: BG });
       text(k, 260, y - 32, 36, { align: "left", w: 700, c: "#C9CDD3" }); text(v, 260, y + 26, 58, { align: "left" }); g.restore();
     });
